@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PATHWISE AI</title>
+<link rel="icon" href="assets/logo.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,700&family=Manrope:wght@400;500;600;800&display=swap">
+<link rel="stylesheet" href="style.css">
+</head>
+<body class="landing">
+<!-- Icons (reused with <use>) -->
+<svg width="0" height="0" style="position:absolute"><defs>
+<symbol id="i-home" viewBox="0 0 24 24"><path d="M3 11l9-8 9 8v10a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></symbol>
+<symbol id="i-compass" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M15.5 8.5l-2 5-5 2 2-5z"/></symbol>
+<symbol id="i-radar" viewBox="0 0 24 24"><path d="M12 3l8 6-3 10H7L4 9z"/><path d="M12 9l3 2-1 4h-4l-1-4z"/></symbol>
+<symbol id="i-route" viewBox="0 0 24 24"><circle cx="6" cy="18" r="2"/><circle cx="18" cy="6" r="2"/><path d="M8 18h6a3 3 0 0 0 0-6h-4a3 3 0 0 1 0-6h6"/></symbol>
+<symbol id="i-rupee" viewBox="0 0 24 24"><path d="M7 5h10M7 9h10M7 5c7 0 7 8 0 8l7 6"/></symbol>
+<symbol id="i-chart" viewBox="0 0 24 24"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></symbol>
+<symbol id="i-user" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 4-6 8-6s8 2 8 6"/></symbol>
+</defs></svg>
+
+<aside id="sidebar">
+  <div class="brand"><img src="assets/logo.svg" alt="" width="30"> PATHWISE AI</div>
+  <nav>
+    <button data-page="dashboard"><svg class="ico"><use href="#i-home"/></svg>Dashboard</button>
+    <button data-page="careers"><svg class="ico"><use href="#i-compass"/></svg>Careers</button>
+    <button data-page="skills"><svg class="ico"><use href="#i-radar"/></svg>Skill gap</button>
+    <button data-page="roadmap"><svg class="ico"><use href="#i-route"/></svg>Roadmap</button>
+    <button data-page="finance" class="amber"><svg class="ico"><use href="#i-rupee"/></svg>Finance</button>
+    <button data-page="progress"><svg class="ico"><use href="#i-chart"/></svg>Progress</button>
+    <button data-page="onboarding"><svg class="ico"><use href="#i-user"/></svg>Profile</button>
+  </nav>
+  <button class="ghost" id="resetBtn">Reset all data</button>
+</aside>
+
+<main>
+  <div id="banner" class="banner" hidden></div>
+  <div id="msg" class="msg" hidden></div>
+
+  <!-- 1. LANDING -->
+  <section class="page" id="landing">
+    <header class="topnav"><div class="brand"><img src="assets/logo.svg" alt="" width="30"> PATHWISE AI</div>
+      <button class="btn ghostbtn small" id="openDash">Open my dashboard</button></header>
+    <div class="hero2">
+      <div>
+        <h1><span>Your Background.</span><span>Your Budget.</span><span>Your Future.</span></h1>
+        <p class="lead">A career plan that starts from what you know and what you can spend. Free resources come first, and nothing paid is ever required.</p>
+        <div class="cta"><button class="btn" data-page="onboarding">Build my path</button></div>
+      </div>
+      <div class="card dial money">
+        <p>Try it: set your monthly learning budget</p>
+        <span class="dialval">INR 500</span>
+        <input type="range" min="0" max="3000" step="100" value="500" aria-label="Monthly learning budget">
+        <ol class="trail" id="landingTrail"></ol>
+      </div>
+    </div>
+    <div class="how">
+      <div class="card"><b class="step">1</b><h3>Tell us where you stand</h3><p>Education, skills, hours and budget. Three short steps.</p></div>
+      <div class="card"><b class="step">2</b><h3>Get your map</h3><p>Careers, skill gaps and an 8-week roadmap shaped by your budget.</p></div>
+      <div class="card"><b class="step">3</b><h3>Walk it, one task at a time</h3><p>Tick off tasks and watch your progress grow.</p></div>
+    </div>
+    <div class="bento">
+      <div class="card"><h3>Career discovery</h3><p>Three careers that fit you, with the reason for each.</p></div>
+      <div class="card"><h3>Skill gap radar</h3><p>See what you have against what the job needs.</p></div>
+      <div class="card"><h3>Weekly roadmap</h3><p>Topics, practice and milestones sized to your study hours.</p></div>
+      <div class="card money"><h3>Financial Clarity</h3><p>Costs in INR, scholarships, free tools, low-cost projects and ways to balance part-time work with study.</p></div>
+      <div class="card"><h3>Progress tracker</h3><p>Every task you finish moves the numbers.</p></div>
+    </div>
+    <p class="foot">Guidance only. PATHWISE AI never promises a job or an income.</p>
+  </section>
+
+  <!-- 2. ONBOARDING (3-step wizard) -->
+  <section class="page" id="onboarding" hidden>
+    <div class="phead"><h2>Let's map your starting point</h2><p>Takes about two minutes. You can edit it any time.</p></div>
+    <form id="profileForm" class="card wizard" novalidate>
+      <div class="dots"><i></i><i></i><i></i></div>
+      <fieldset data-step="1">
+        <label>Your name <input name="name" placeholder="Asha"></label>
+        <label>Education <input name="education" placeholder="B.Tech Computer Science"></label>
+        <label>College year <select name="year"><option>1</option><option>2</option><option>3</option><option>4</option><option>Graduated</option></select></label>
+        <label>Career you want <input name="career" placeholder="Web Developer"></label>
+      </fieldset>
+      <fieldset data-step="2">
+        <div class="full"><label>Interests (tap to pick)</label><div class="chips" id="interestChips"></div></div>
+        <label class="full">Interests list <input name="interests" placeholder="web, data, design"></label>
+        <div class="full"><label>Skills you have (tap again to raise your level 1 to 5)</label><div class="chips" id="skillChips"></div></div>
+        <label class="full">Skills list <input name="skills" placeholder="HTML:3, Python:2"></label>
+      </fieldset>
+      <fieldset data-step="3">
+        <label>Study hours per week <input name="hours" type="number" min="1" max="80" placeholder="8"></label>
+        <label>Monthly learning budget (INR) <input name="budget" type="number" min="0" placeholder="500"></label>
+        <p class="full" id="budgetHint"></p>
+        <label>Laptop <select name="laptop"><option>Yes</option><option>No, phone only</option><option>Shared laptop</option></select></label>
+        <label>How you like to learn <select name="style"><option>Videos</option><option>Reading</option><option>Projects</option><option>Mixed</option></select></label>
+      </fieldset>
+      <p class="error" id="formError"></p>
+      <div class="wnav"><button type="button" class="btn ghostbtn" id="prevBtn">Back</button>
+        <button type="button" class="btn" id="nextBtn">Next</button>
+        <button type="submit" class="btn" id="saveBtn">Generate my plan</button></div>
+    </form>
+  </section>
+
+  <section class="page" id="dashboard" hidden></section>
+  <section class="page" id="careers" hidden></section>
+  <section class="page" id="skills" hidden></section>
+  <section class="page" id="roadmap" hidden></section>
+  <section class="page" id="finance" hidden></section>
+  <section class="page" id="progress" hidden></section>
+</main>
+<script src="script.js"></script>
+</body>
+</html>
