@@ -13,11 +13,6 @@ Fonts load from Google Fonts (needs internet; the app falls back to system fonts
 
 Without an API key the app runs in **demo mode** with sample data. All buttons still work.
 
-## Add your Gemini API key
-1. Get a free key at https://aistudio.google.com/apikey.
-2. Copy `.env.example` to a new file named `.env`.
-3. Paste the key after `GEMINI_API_KEY=`, save, and restart `npm start`.
-The key stays on the server and is never sent to the browser.
 
 ## Files
 - `index.html` pages, `style.css` design, `script.js` app logic and demo data
@@ -36,3 +31,10 @@ git push -u origin main
 
 ## Note
 Recommendations are guidance only. No jobs or income are guaranteed.
+
+Deployed 
+pathwisee-ai.netlify.app
+
+GOOGLE DRIVE LINK
+https://drive.google.com/file/d/1dGifhMIO4JIgMR-MUcbhRUX49ZUt8h10/view?usp=drivesdk
+
